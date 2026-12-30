@@ -1,0 +1,18 @@
+[10:02:01] Build #17 started
+[10:02:02] Using Python 3.12.4
+[10:02:03] Installing dependencies from requirements.txt
+[10:02:09] Successfully installed flask-3.0.3 pytest-8.2.0
+[10:02:10] Running tests: pytest
+[10:02:11] tests/test_home.py::test_home_page PASSED
+[10:02:11] tests/test_cart.py::test_add_item PASSED
+[10:02:12] tests/test_cart.py::test_total_price FAILED
+[10:02:12] ______________ test_total_price ______________
+[10:02:12]     def test_total_price():
+[10:02:12]         cart = Cart()
+[10:02:12]         cart.add("book", price=10, quantity=3)
+[10:02:12] >       assert cart.total() == 30
+[10:02:12] E       assert 10 == 30
+[10:02:12] shop/cart.py:14: total() returned 10
+[10:02:12] 1 failed, 2 passed in 0.84s
+[10:02:13] ERROR: Process completed with exit code 1
+[10:02:13] Build #17 failed

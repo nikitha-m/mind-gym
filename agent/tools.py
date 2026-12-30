@@ -38,3 +38,25 @@ def read_file(path, start=1):
     end = min(start + MAX_LINES - 1, len(lines))
     chunk = "\n".join(lines[start - 1:end])
     return f"[lines {start}-{end} of {len(lines)}]\n{chunk}"
+
+
+TOOLS = [
+    {
+        "type": "function",
+        "function": {
+            "name": "read_file",
+            "description": (
+                "Opens a text file and reads it. A large file is read in chunks of 200 lines. "
+                "To read the next chunk, call it again with a higher start."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "path": {"type": "string", "description": "path of the file, from the repo folder"},
+                    "start": {"type": "integer", "description": "first line to read (default 1)"},
+                },
+                "required": ["path"],
+            },
+        },
+    }
+]
